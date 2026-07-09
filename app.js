@@ -602,169 +602,44 @@ const STUDY_GUIDE = [
   {
     chapter: 1,
     badge: "Chapter 1",
-    title: "Your Alabama Driver License",
+    title: "Your License to Drive",
     content: `
-      <p>Driving on public highways is a privilege, not a right. The Alabama Law Enforcement Agency (ALEA) issues driver licenses to qualified individuals to operate motor vehicles safely.</p>
+      <p>Driving on public roads is a privilege, not a right. Under Alabama law, the Alabama Law Enforcement Agency (ALEA) issues driver licenses to ensure all operators meet required safety standards.</p>
       
-      <h3>License Classes</h3>
-      <p>Most regular passenger vehicle operators will require a <strong>Class D</strong> driver license. For larger vehicles, motorcycles, or commercial operations, different classes apply:</p>
+      <h3>Licensing Requirements</h3>
+      <p>Every Alabama resident who operates a motor vehicle must possess a valid driver license or learner permit. Applicants must pass a vision screening, a written knowledge test, and a road test.</p>
+      
+      <h3>Graduated Driver License (GDL) Program</h3>
+      <p>Alabama enforces a GDL program to give young drivers supervised experience. It consists of three stages:</p>
       <ul>
-        <li><strong>Class D:</strong> Regular passenger vehicles, pickup trucks, and SUVs under 26,001 lbs.</li>
-        <li><strong>Motorcycle License:</strong> Class M endorsement or standalone license.</li>
-        <li><strong>Commercial Driver License (CDL):</strong> Classes A, B, and C for operating heavy commercial vehicles or school buses.</li>
+        <li><strong>Stage 1 (Learner License - Age 15):</strong> May drive only when accompanied by a parent, guardian, or a licensed driver who is at least 21 years old occupying the front passenger seat.</li>
+        <li><strong>Stage 2 (Restricted License - Age 16-17):</strong> May drive unsupervised, but cannot drive between midnight and 6:00 AM unless traveling for school, employment, or religious events. Cannot carry more than 1 non-family passenger.</li>
+        <li><strong>Stage 3 (Unrestricted License - Age 17+):</strong> Regular Class D driver license after completing Stage 2 restrictions or reaching age 18.</li>
       </ul>
 
       <div class="study-highlight-box">
-        <p>IMPORTANT GDL RESTRICTIONS (Ages 15-17):</p>
-        <p>• 15-Year-Old (Learner License): Must be accompanied by a parent, guardian, or licensed driver 21+ occupying the front seat.</p>
-        <p>• 16-Year-Old (Restricted License): May drive unsupervised, but cannot drive between midnight and 6:00 AM unless traveling for work/school, and cannot carry more than 1 non-family passenger.</p>
+        <p>IDENTIFICATION DOCUMENTS:</p>
+        <p>To obtain your license, you must provide proof of enrollment in school (if under 19), a Social Security Card, a certified birth certificate, and two proofs of Alabama physical residency.</p>
       </div>
-
-      <h3>Identification Requirements</h3>
-      <p>When applying for a permit or license, you must establish identity and residence. Bring your social security card, birth certificate, proof of school enrollment (if under 19), and two documents verifying physical address.</p>
     `
   },
   {
     chapter: 2,
     badge: "Chapter 2",
-    title: "Rules of the Road & Traffic Control",
+    title: "You May Lose Your License",
     content: `
-      <p>Traffic laws prevent collisions and keep traffic moving orderly. Understanding speed regulations, right-of-way rules, and intersections is vital to safe operation.</p>
+      <p>Your license can be cancelled, suspended, revoked, or restricted if you violate traffic laws or prove to be an unsafe driver.</p>
       
-      <h3>Statutory speed limits in Alabama:</h3>
+      <h3>Key Administrative Actions</h3>
       <ul>
-        <li><strong>Urban Districts:</strong> 30 mph</li>
-        <li><strong>Unpaved County Roads:</strong> 35 mph</li>
-        <li><strong>Paved County Roads:</strong> 45 mph</li>
-        <li><strong>State Highways (Regular):</strong> 55 mph</li>
-        <li><strong>4-Lane Highways:</strong> 65 mph</li>
-        <li><strong>Rural Interstates:</strong> 70 mph</li>
+        <li><strong>Cancellation:</strong> The state voids a license that was issued in error or through fraud.</li>
+        <li><strong>Suspension:</strong> The temporary withdrawal of driving privileges. It can be reinstated after paying a fee and meeting requirements.</li>
+        <li><strong>Revocation:</strong> The termination of driving privileges. You must wait a specified period and reapply as a new driver.</li>
       </ul>
 
-      <div class="study-highlight-box">
-        <p>THE BASIC SPEED LAW:</p>
-        <p>You may never drive faster than is safe for the current road conditions (rain, fog, traffic, night). If conditions demand a lower speed, a posted speed limit sign does not authorize driving at that speed.</p>
-      </div>
-
-      <h3>Intersections & Right-of-Way</h3>
-      <p>When entering intersections, yield to vehicles already in the intersection. At 4-way stops, vehicles yield to those arriving first. If arriving at the same time, the vehicle on the left yields to the vehicle on the right.</p>
+      <h3>The Point System</h3>
+      <p>Alabama assigns points for traffic convictions. If you accumulate 12 or more points in a 2-year period, your license will be suspended:</p>
       
-      <h3>Signaling Turns</h3>
-      <p>Continuous signals are required at least <strong>100 feet</strong> before a turn or lane change. Hand signals must be used if vehicle tail lights are broken or obscured:</p>
-      <ul>
-        <li><strong>Left Turn:</strong> Hand and arm extended straight out.</li>
-        <li><strong>Right Turn:</strong> Hand and arm extended upward (90 degrees).</li>
-        <li><strong>Stop / Slow down:</strong> Hand and arm extended downward (90 degrees).</li>
-      </ul>
-    `
-  },
-  {
-    chapter: 3,
-    badge: "Chapter 3",
-    title: "Traffic Signs, Signals, and Markings",
-    content: `
-      <p>Signs, signals, and markings are standard visual cues that govern driving behavior. They are categorized by color and shape to facilitate immediate recognition.</p>
-      
-      <h3>Sign Shapes and Meanings</h3>
-      <ul>
-        <li><strong>Octagon (8-sided):</strong> Exclusively used for Stop signs.</li>
-        <li><strong>Inverted Triangle (pointing down):</strong> Exclusively used for Yield signs.</li>
-        <li><strong>Pennant (pointing right):</strong> Placed on the left side of the road to mark a No Passing Zone.</li>
-        <li><strong>Pentagon (5-sided, pointing up):</strong> Marks School Zones or school crosswalks.</li>
-        <li><strong>Circle:</strong> Advance warning for Railroad Crossings.</li>
-        <li><strong>Diamond:</strong> Warning signs indicating road hazards, curves, or merges.</li>
-        <li><strong>Vertical Rectangle:</strong> Regulatory signs, such as Speed Limits and Lane Uses.</li>
-      </ul>
-
-      <div class="study-highlight-box">
-        <p>PAVEMENT ROAD LINES:</p>
-        <p>• Solid Yellow Line: Marks the left edge of a divided lane or a dividing line where passing is prohibited.</p>
-        <p>• Double Solid Yellow Line: Absolutely no passing is allowed in either direction.</p>
-        <p>• Broken Yellow Line: Passing is permitted when safe to do so.</p>
-        <p>• Solid White Line: Marks lane divisions; changing lanes is discouraged or illegal in high-risk areas.</p>
-      </div>
-
-      <h3>Traffic Signal Lights</h3>
-      <p><strong>Flashing Red:</strong> Stop completely, yield, and go when safe (acts as a Stop sign).</p>
-      <p><strong>Flashing Yellow:</strong> Proceed through the intersection with caution.</p>
-    `
-  },
-  {
-    chapter: 4,
-    badge: "Chapter 4",
-    title: "Safe Driving Practices & Emergency Situations",
-    content: `
-      <p>Safe driving requires constant scanning, keeping a safe following distance, adjusting speed for bad weather, and responding appropriately in emergencies.</p>
-      
-      <h3>Following Distance</h3>
-      <p>Use the <strong>Two-Second Rule</strong> to maintain a safe distance. Choose a stationary object (like a sign or tree) beside the road. As the vehicle ahead passes it, count 'one-thousand-one, one-thousand-two'. If your vehicle passes the object before you finish counting, you are following too closely.</p>
-      
-      <h3>Driving in Hazardous Conditions</h3>
-      <ul>
-        <li><strong>Fog:</strong> Turn on your <strong>low-beam</strong> headlights. High-beams reflect off fog particles, creating blinding glare.</li>
-        <li><strong>Rain:</strong> Roads are most slippery during the first few minutes of a rainstorm as oil mixes with water. Hydroplaning can start at speeds as low as <strong>35 mph</strong>.</li>
-        <li><strong>Windshield Wipers:</strong> Alabama law states headlights must be turned on whenever windshield wipers are in continuous use.</li>
-      </ul>
-
-      <div class="study-highlight-box">
-        <p>PARKING ON A HILL:</p>
-        <p>• Uphill WITH a curb: Turn wheels away from the curb (left).</p>
-        <p>• Uphill WITHOUT a curb: Turn wheels to the right (toward road edge).</p>
-        <p>• Downhill with or without a curb: Turn wheels to the right (toward road edge/curb).</p>
-      </div>
-
-      <h3>Emergency Responses</h3>
-      <p>If an emergency vehicle (police, fire, ambulance) approaches with sirens/lights, safely pull to the <strong>right edge</strong> of the road and stop. Under the <strong>Move Over Law</strong>, when passing emergency vehicles stopped on the roadside, you must shift lanes or slow down to 15 mph below the speed limit.</p>
-    `
-  },
-  {
-    chapter: 5,
-    badge: "Chapter 5",
-    title: "Alcohol, Drugs, and Driving Laws",
-    content: `
-      <p>Driving under the influence of alcohol or drugs is one of the leading causes of fatal traffic crashes. Alabama strictly enforces chemical impairment laws.</p>
-      
-      <h3>Legal Limits (BAC)</h3>
-      <p>Blood Alcohol Concentration (BAC) measures the level of alcohol in your bloodstream:</p>
-      <ul>
-        <li><strong>Adults (21+):</strong> Legally intoxicated at <strong>0.08%</strong> or higher.</li>
-        <li><strong>Underage Drivers (under 21):</strong> Alabama zero-tolerance limit is <strong>0.02%</strong>.</li>
-        <li><strong>Commercial Drivers:</strong> Limit is <strong>0.02%</strong>.</li>
-      </ul>
-
-      <div class="study-highlight-box">
-        <p>IMPLIED CONSENT LAW:</p>
-        <p>By operating a motor vehicle on Alabama public roadways, you automatically consent to take a chemical test (breath, blood, or urine) to determine impairment. Refusing this test results in an automatic 90-day license suspension, regardless of whether you are convicted of DUI.</p>
-      </div>
-
-      <h3>First Offense DUI Penalties</h3>
-      <ul>
-        <li>Mandatory driver license suspension of <strong>90 days</strong>.</li>
-        <li>Fines ranging from $600 to $2,100.</li>
-        <li>Up to 1 year in jail.</li>
-        <li>Required completion of a DUI school program.</li>
-        <li>Possible Ignition Interlock Device installation.</li>
-      </ul>
-    `
-  },
-  {
-    chapter: 6,
-    badge: "Chapter 6",
-    title: "Administrative Rules & Point System",
-    content: `
-      <p>ALEA monitors your driving record using a points system. Accumulating too many points within a 2-year period indicates high risk and leads to administrative suspensions.</p>
-      
-      <h3>The Point System (Violations)</h3>
-      <p>Different infractions assign points. Points remain active on your record for suspension calculation for 2 years:</p>
-      <ul>
-        <li><strong>6 Points:</strong> DUI (non-revocation), Reckless Driving.</li>
-        <li><strong>5 Points:</strong> Passing a stopped school bus, Speeding 26 mph or more over the limit.</li>
-        <li><strong>4 Points:</strong> Driving on the wrong side of the road, Illegal passing.</li>
-        <li><strong>3 Points:</strong> Following too closely, Disregarding traffic control devices.</li>
-        <li><strong>2 Points:</strong> Speeding 1 to 25 mph over the limit, Failure to signal, Drinking while driving.</li>
-      </ul>
-
-      <h3>Suspension Schedule</h3>
       <table>
         <thead>
           <tr>
@@ -787,7 +662,7 @@ const STUDY_GUIDE = [
           </tr>
           <tr>
             <td>21 to 23 points</td>
-            <td>188 days</td>
+            <td>180 days</td>
           </tr>
           <tr>
             <td>24 points and above</td>
@@ -797,8 +672,183 @@ const STUDY_GUIDE = [
       </table>
 
       <div class="study-highlight-box">
-        <p>ACCIDENT REPORTING REQUIREMENTS:</p>
-        <p>You must file an accident report (SR-13 form) within 30 days of a crash if there is an injury, a fatality, or if total property damage to any one person exceeds $250, unless investigated by law enforcement.</p>
+        <p>COMMON POINT VALUES:</p>
+        <p>• 6 points: DUI, Reckless Driving.</p>
+        <p>• 5 points: Passing a stopped school bus, Speeding 26+ mph over limit.</p>
+        <p>• 4 points: Driving on wrong side of road, Illegal passing.</p>
+        <p>• 3 points: Following too closely, Disregarding traffic signals.</p>
+        <p>• 2 points: Speeding (1-25 mph over), Failure to signal.</p>
+      </div>
+    `
+  },
+  {
+    chapter: 3,
+    badge: "Chapter 3",
+    title: "The Driving Task",
+    content: `
+      <p>Operating a vehicle safely requires focus, proper physical control of the vehicle, and awareness of your surroundings.</p>
+      
+      <h3>Hand Position & Steering</h3>
+      <p>Keep both hands on the steering wheel. The manual recommends holding the wheel at the <strong>9 and 3 o'clock</strong> positions, or the <strong>8 and 4 o'clock</strong> positions. Avoid steering with one hand or letting the wheel slip through your fingers.</p>
+      
+      <h3>Following Distance</h3>
+      <p>To avoid rear-end collisions, use the <strong>Two-Second Rule</strong>. When the car ahead passes a fixed point, count 'one-thousand-one, one-thousand-two'. If you pass the same point before you finish counting, you are following too closely. Increase this distance to 3 or 4 seconds in rain, fog, or night driving.</p>
+
+      <h3>Parking on Hills</h3>
+      <ul>
+        <li><strong>Uphill WITH a curb:</strong> Turn front wheels away from the curb (left) so the back of the tire rests against the curb.</li>
+        <li><strong>Uphill WITHOUT a curb:</strong> Turn front wheels to the right (toward the road edge).</li>
+        <li><strong>Downhill (with or without curb):</strong> Turn front wheels to the right (toward the curb or road edge).</li>
+      </ul>
+
+      <div class="study-highlight-box">
+        <p>PARALLEL PARKING:</p>
+        <p>When parallel parked, your vehicle's tires must be within 18 inches of the curb, and you must park in the direction of traffic flow.</p>
+      </div>
+    `
+  },
+  {
+    chapter: 4,
+    badge: "Chapter 4",
+    title: "The Driver (Impairment & Avoidance)",
+    content: `
+      <p>A driver's physical and mental condition directly affects traffic safety. Impairment, distraction, and drowsiness are primary causes of accidents.</p>
+      
+      <h3>Blood Alcohol Concentration (BAC) Limits</h3>
+      <p>Alcohol slows reflexes and impairs judgment. Alabama law enforces the following statutory limits:</p>
+      <ul>
+        <li><strong>Adult Drivers (21+):</strong> Legally impaired at <strong>0.08% BAC</strong> or higher.</li>
+        <li><strong>Underage Drivers (under 21):</strong> Subject to zero-tolerance limit of <strong>0.02% BAC</strong>.</li>
+        <li><strong>School Bus & Commercial Drivers:</strong> Limit is <strong>0.02% BAC</strong>.</li>
+      </ul>
+
+      <h3>Implied Consent Law</h3>
+      <p>Under the Implied Consent Law, by driving on Alabama roads, you automatically agree to take a breath, blood, or urine test if an officer suspects impairment. Refusing this test results in an automatic <strong>90-day license suspension</strong>, even for a first offense.</p>
+
+      <div class="study-highlight-box">
+        <p>DISTRACTED DRIVING & CRASHES:</p>
+        <p>• Over 90% of all traffic crashes are caused by driver error.</p>
+        <p>• Sending or reading text messages while driving is illegal for all drivers in Alabama.</p>
+      </div>
+    `
+  },
+  {
+    chapter: 5,
+    badge: "Chapter 5",
+    title: "Signs, Signals, and Road Markings",
+    content: `
+      <p>Traffic control signs and lines provide important regulatory information, warnings about hazards, and directional guidance.</p>
+      
+      <h3>Sign Colors and Shapes</h3>
+      <ul>
+        <li><strong>Red:</strong> Stop or prohibition (Stop, Yield, Do Not Enter).</li>
+        <li><strong>Yellow:</strong> General warning of hazards ahead (curves, crossings).</li>
+        <li><strong>Orange:</strong> Construction or maintenance warning.</li>
+        <li><strong>Green:</strong> Guide information (distances, destinations).</li>
+        <li><strong>Blue:</strong> Driver services (hospital, food, lodging).</li>
+        <li><strong>Octagon (8-sided):</strong> Used exclusively for Stop signs.</li>
+        <li><strong>Inverted Triangle:</strong> Used exclusively for Yield signs.</li>
+        <li><strong>Pentagon (5-sided):</strong> Used for School Zones and school crossings.</li>
+        <li><strong>Circle:</strong> Advance warning for Railroad Crossings.</li>
+      </ul>
+
+      <h3>Pavement Markings</h3>
+      <ul>
+        <li><strong>Solid Double Yellow Lines:</strong> Separate traffic flowing in opposite directions. Passing is prohibited in both directions.</li>
+        <li><strong>Broken Yellow Line:</strong> You may pass if the way is clear.</li>
+        <li><strong>Solid White Line:</strong> Used to mark the right edge of the road, or lanes going in the same direction where changing lanes is discouraged.</li>
+      </ul>
+    `
+  },
+  {
+    chapter: 6,
+    badge: "Chapter 6",
+    title: "Traffic Laws & Speed Limits",
+    content: `
+      <p>Obeying traffic laws, yields, speed limits, and signals keeps roadways safe for everyone.</p>
+      
+      <h3>Statutory speed limits in Alabama:</h3>
+      <ul>
+        <li><strong>Urban Districts:</strong> 30 mph</li>
+        <li><strong>Unpaved County Roads:</strong> 35 mph</li>
+        <li><strong>Paved County Roads:</strong> 45 mph</li>
+        <li><strong>State Highways:</strong> 55 mph</li>
+        <li><strong>4-Lane Highways:</strong> 65 mph</li>
+        <li><strong>Rural Interstates:</strong> 70 mph</li>
+      </ul>
+
+      <h3>Turning and Signals</h3>
+      <p>You must turn on your turn signal at least <strong>100 feet</strong> before turning or changing lanes. When turning, turn into the lane closest to you going in your direction.</p>
+
+      <h3>Right-of-Way Rules</h3>
+      <p>Yield to pedestrians at all times. At intersections without signals, yield to vehicles already in the intersection, or to the vehicle on your right if you arrive at the same time.</p>
+
+      <div class="study-highlight-box">
+        <p>MOVE OVER LAW & SCHOOL BUSES:</p>
+        <p>• Move Over Law: When approaching stopped emergency vehicles with active lights, change lanes away or slow down to 15 mph below speed limit.</p>
+        <p>• Stopped School Bus: You must stop when a bus activates flashing red lights, unless you are traveling in the opposite direction on a divided highway with a physical barrier.</p>
+      </div>
+    `
+  },
+  {
+    chapter: 7,
+    badge: "Chapter 7",
+    title: "Adjusting to Driving Conditions",
+    content: `
+      <p>Weather, visibility, and road surfaces require drivers to alter their driving habits to maintain control.</p>
+      
+      <h3>Night Driving</h3>
+      <p>Drive within the range of your headlights. Use high-beams when safe, but dim them within 500 feet of an oncoming vehicle or within 350 feet of a vehicle you are following.</p>
+      
+      <h3>Driving in Wet Conditions</h3>
+      <p>Rain makes roads slick. Hydroplaning occurs when your tires lose contact with the road and ride on a sheet of water. This can begin at speeds as low as <strong>35 mph</strong>. If you begin to hydroplane, ease off the gas—do not slam on the brakes.</p>
+
+      <h3>Headlight Requirements</h3>
+      <p>You must turn on your headlights from a half-hour after sunset to a half-hour before sunrise, or whenever visibility is less than 500 feet. You must also turn on headlights whenever your windshield wipers are in continuous use.</p>
+
+      <div class="study-highlight-box">
+        <p>DRIVING IN FOG:</p>
+        <p>Always use low-beam headlights in fog. High-beams reflect light back off the moisture droplets, creating blinding glare.</p>
+      </div>
+    `
+  },
+  {
+    chapter: 8,
+    badge: "Chapter 8",
+    title: "Driving the Freeways",
+    content: `
+      <p>Freeway driving involves high speeds and multi-lane traffic, requiring quick decisions and constant scanning.</p>
+      
+      <h3>Entering the Freeway</h3>
+      <p>Use the acceleration lane to match the speed of freeway traffic. Signal, scan for a gap, and merge safely. Do not stop in the acceleration lane unless traffic is extremely heavy and there is no gap.</p>
+
+      <h3>Freeway Safety</h3>
+      <ul>
+        <li>Stay in the right lane except when passing or preparing to turn left.</li>
+        <li>Avoid 'highway hypnosis'—a drowsy state brought on by long drives—by scanning left and right, and taking breaks every 100 miles or 2 hours.</li>
+        <li>Never back up or make a U-turn on a freeway. If you miss your exit, proceed to the next exit.</li>
+      </ul>
+    `
+  },
+  {
+    chapter: 9,
+    badge: "Chapter 9",
+    title: "Your Vehicle (Safety Equipment)",
+    content: `
+      <p>Keeping your vehicle in good mechanical condition is critical for safety. Alabama law requires specific safety equipment.</p>
+      
+      <h3>Mandatory Vehicle Checks</h3>
+      <ul>
+        <li><strong>Brakes:</strong> Must be able to stop the vehicle within a safe distance. The parking brake must hold the car on any hill.</li>
+        <li><strong>Lights:</strong> Headlights, tail lights, brake lights, license plate light, and turn signals must function properly.</li>
+        <li><strong>Tires:</strong> Must have at least 2/32-inch tread depth and be free of cracks or bulges.</li>
+        <li><strong>Windshield Wipers & Glass:</strong> Windshield must be free of cracks that obstruct vision, and wipers must clear rain or snow effectively.</li>
+        <li><strong>Mirrors:</strong> You must have a rearview mirror that allows you to see at least 200 feet behind you.</li>
+      </ul>
+
+      <div class="study-highlight-box">
+        <p>EMERGENCY KIT RECOMMENDATIONS:</p>
+        <p>Keep jumper cables, a flashlight, a first-aid kit, flares, and a spare tire in your vehicle at all times.</p>
       </div>
     `
   }
