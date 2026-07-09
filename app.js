@@ -1305,6 +1305,130 @@ function loadChapter(idx) {
   // Configure navigation buttons
   document.getElementById("btn-prev-chap").disabled = idx === 0;
   document.getElementById("btn-next-chap").disabled = idx === STUDY_GUIDE.length - 1;
+
+  // Render Related Resources & Quizzes
+  renderRelatedResources(c);
+}
+
+const CHAPTER_PAGE_MAP = {
+  1: { start: 4, end: 15, signs: [] },
+  2: { start: 16, end: 22, signs: [] },
+  3: { start: 23, end: 38, signs: [] },
+  4: { start: 39, end: 47, signs: [] },
+  5: { start: 48, end: 60, signs: ["stop", "yield", "school", "railroad", "nopass", "pedestrian", "slippery", "interstate", "hospital"] },
+  6: { start: 61, end: 75, signs: ["stop", "yield", "speed55", "school"] },
+  7: { start: 76, end: 83, signs: ["slippery"] },
+  8: { start: 84, end: 88, signs: ["interstate"] },
+  9: { start: 89, end: 92, signs: [] }
+};
+
+function getQuestionChapter(q) {
+  const id = q.id;
+  if (id === 17) return 1;
+  if ([8, 9, 10, 31].includes(id)) return 2;
+  if ([13, 18, 19, 20, 21].includes(id)) return 3;
+  if ([5, 6, 7, 29, 30].includes(id)) return 4;
+  if ([25, 33, 34, 35, 36].includes(id)) return 5;
+  if ([1, 2, 3, 4, 12, 14, 15, 16, 22, 24, 26, 27, 28].includes(id)) return 6;
+  if ([11, 23, 32].includes(id)) return 7;
+  
+  if (q.category === "rules") return 6;
+  if (q.category === "alcohol") return 4;
+  if (q.category === "points") return 2;
+  if (q.category === "signs") return 5;
+  return 3;
+}
+
+function startChapterQuiz(chapterNum) {
+  const chapterQs = QUESTIONS.filter(q => getQuestionChapter(q) === chapterNum);
+  if (chapterQs.length === 0) return;
+  
+  const shuffled = [...chapterQs].sort(() => 0.5 - Math.random());
+  activeExam.questionsList = shuffled;
+  activeExam.currentIndex = 0;
+  activeExam.score = 0;
+  activeExam.selectedAnswer = null;
+  activeExam.incorrectQuestions = [];
+  activeExam.mode = shuffled.length;
+  activeExam.startTime = new Date();
+  activeExam.answersLog = [];
+  
+  document.getElementById("quiz-mode-text").innerText = `Chapter ${chapterNum} Quiz`;
+  
+  switchTab("exam");
+  document.getElementById("exam-lobby").classList.add("hidden");
+  document.getElementById("exam-results").classList.add("hidden");
+  document.getElementById("exam-active").classList.remove("hidden");
+  
+  renderQuestion();
+}
+
+function renderRelatedResources(c) {
+  const info = CHAPTER_PAGE_MAP[c.chapter] || { start: 1, end: 92, signs: [] };
+  const chapterQs = QUESTIONS.filter(q => getQuestionChapter(q) === c.chapter);
+  
+  let quizButtonHtml = "";
+  if (chapterQs.length > 0) {
+    quizButtonHtml = `
+      <button class="btn btn-primary btn-sm" onclick="startChapterQuiz(${c.chapter})" style="align-self: flex-start;">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 0.3rem;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Practice Chapter ${c.chapter} Quiz (${chapterQs.length} Qs)
+      </button>
+    `;
+  } else {
+    quizButtonHtml = `<p style="font-size: 0.85rem; color: var(--text-secondary); font-style: italic;">No specific questions logged for this chapter. Try the general Mock Exam!</p>`;
+  }
+
+  let signsSectionHtml = "";
+  if (info.signs && info.signs.length > 0) {
+    signsSectionHtml = `
+      <div style="margin-top: 0.6rem;">
+        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 0.5rem;">Related Road Signs:</span>
+        <div class="related-signs-row">
+          ${info.signs.map(sid => {
+            const sign = ROAD_SIGNS.find(s => s.id === sid);
+            if (!sign) return "";
+            return `
+              <button class="mini-sign-badge" onclick="openSignModal('${sid}')">
+                <span class="mini-sign-svg">${sign.svg}</span>
+                <span>${sign.name}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("chapter-related-resources").innerHTML = `
+    <div class="resources-card">
+      <h3>
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Chapter Reference & Practice Resources
+      </h3>
+      <div class="resources-grid">
+        <div class="resource-item-box">
+          <div>
+            <h4>Official Handbook Pages</h4>
+            <p>Read the official scanned Alabama Driver Manual for this chapter.</p>
+            <p style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary); margin: 0.2rem 0 0.5rem 0;">📖 ALEA Manual: Pages ${info.start} - ${info.end}</p>
+          </div>
+          <a href="DriversManual.pdf#page=${info.start}" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Open Official PDF
+          </a>
+        </div>
+        <div class="resource-item-box">
+          <div>
+            <h4>Targeted Practice Quiz</h4>
+            <p>Test your knowledge on this chapter's specific topics before taking the full mock exam.</p>
+          </div>
+          ${quizButtonHtml}
+        </div>
+      </div>
+      ${signsSectionHtml}
+    </div>
+  `;
 }
 
 function toggleChapterRead() {
