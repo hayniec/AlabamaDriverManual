@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alabama Driver Manual Study Suite</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="An interactive, high-fidelity study tool and practice test suite for the Alabama DMV driver license written exam based on the official ALEA manual.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>Alabama Driver Manual</h1>
+          <span class="sub-brand">Study Suite</span>
+        </div>
+      </div>
+      
+      <!-- Desktop Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" id="tab-exam" role="tab" aria-selected="true" onclick="switchTab('exam')">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Practice Exam
+        </button>
+        <button class="tab-btn" id="tab-guide" role="tab" aria-selected="false" onclick="switchTab('guide')">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
+          Study Guide
+        </button>
+        <button class="tab-btn" id="tab-signs" role="tab" aria-selected="false" onclick="switchTab('signs')">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+          Road Signs
+        </button>
+        <button class="tab-btn" id="tab-stats" role="tab" aria-selected="false" onclick="switchTab('stats')">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Progress
+        </button>
+      </nav>
+      
+      <!-- Utility Actions -->
+      <div class="header-actions">
+        <!-- Quick Stats Widget -->
+        <div class="quick-status-widget" id="quick-readiness-widget" title="Current Readiness Rating">
+          <span class="widget-label">Readiness</span>
+          <span class="widget-value" id="quick-readiness-val">--%</span>
+        </div>
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle light and dark mode" id="theme-toggle-trigger">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Content Area -->
+  <main class="main-content">
+    
+    <!-- SECTION 1: PRACTICE EXAM -->
+    <section id="panel-exam" class="tab-panel active" role="tabpanel">
+      <!-- Exam Start Dashboard -->
+      <div id="exam-lobby" class="card-grid">
+        <div class="lobby-card welcome-card">
+          <h2>Ace Your Alabama Permit Test</h2>
+          <p>Get ready for the Alabama Law Enforcement Agency (ALEA) driver knowledge test. Our practice exams feature questions designed directly from the official Alabama Driver Manual.</p>
+          
+          <div class="test-rules">
+            <div class="rule-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Passing score is <strong>80%</strong></span>
+            </div>
+            <div class="rule-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Questions cover laws, limits, and road signs</span>
+            </div>
+          </div>
+          
+          <div class="lobby-actions">
+            <button class="btn btn-primary" onclick="startExam(15)">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Quick Practice (15 Qs)
+            </button>
+            <button class="btn btn-secondary" onclick="startExam(30)">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              Full Mock Exam (30 Qs)
+            </button>
+          </div>
+        </div>
+        
+        <div class="lobby-card status-card">
+          <h3>Your Performance Summary</h3>
+          <div class="stat-highlights">
+            <div class="stat-highlight-item">
+              <div class="stat-num" id="stats-lobby-total">0</div>
+              <div class="stat-lbl">Exams Taken</div>
+            </div>
+            <div class="stat-highlight-item">
+              <div class="stat-num" id="stats-lobby-pass">0%</div>
+              <div class="stat-lbl">Pass Rate</div>
+            </div>
+          </div>
+          <div id="stats-lobby-recent" class="recent-list-container">
+            <h4>Recent Results</h4>
+            <ul class="recent-results-list" id="lobby-recent-results">
+              <li class="empty-state">No tests recorded yet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Interface -->
+      <div id="exam-active" class="quiz-container hidden">
+        <div class="quiz-header">
+          <div class="quiz-progress-meta">
+            <span class="quiz-mode-badge" id="quiz-mode-text">Quick Quiz</span>
+            <span class="quiz-counter" id="quiz-progress-text">Question 1 of 15</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <div class="quiz-body">
+          <div class="question-container">
+            <h3 id="question-text" class="question-title">What is the legal speed limit on an unpaved county road in Alabama?</h3>
+            <div class="question-sign-preview hidden" id="question-sign-preview"></div>
+          </div>
+          
+          <div class="options-container" id="options-list">
+            <!-- Dynamic Choice Cards -->
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <!-- Answer Feedback Box -->
+          <div id="quiz-feedback" class="feedback-panel hidden">
+            <div class="feedback-status">
+              <span class="feedback-badge" id="feedback-badge">Correct!</span>
+            </div>
+            <p class="feedback-explanation" id="feedback-explanation">In Alabama, the speed limit on unpaved county roads is 35 miles per hour unless otherwise posted.</p>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-danger btn-sm" id="btn-quit" onclick="quitExam()">Quit Test</button>
+            <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>
+              Check Answer
+              <svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Finished Screen -->
+      <div id="exam-results" class="results-container hidden">
+        <div class="results-header" id="results-header-banner">
+          <div class="result-icon-wrapper" id="result-badge-icon">
+            <!-- SVG Success/Fail -->
+          </div>
+          <h2 id="result-headline">Congratulations! You Passed</h2>
+          <p id="result-subline">You scored an 85% on your mock driver exam.</p>
+        </div>
+        
+        <div class="results-stats">
+          <div class="results-stat-card">
+            <span class="result-lbl">Your Score</span>
+            <div class="result-val highlight" id="results-score">85%</div>
+            <span class="result-sub" id="results-fraction">17 / 20 correct</span>
+          </div>
+          <div class="results-stat-card">
+            <span class="result-lbl">Time Spent</span>
+            <div class="result-val" id="results-time">3:24</div>
+            <span class="result-sub">minutes</span>
+          </div>
+          <div class="results-stat-card">
+            <span class="result-lbl">Test Type</span>
+            <div class="result-val" id="results-type">Mock Exam</div>
+            <span class="result-sub" id="results-date">July 9, 2026</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="restartLobby()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-5h5"/></svg>
+            Dashboard
+          </button>
+          <button class="btn btn-secondary" id="btn-review-failed" onclick="reviewIncorrect()">Review Weak Spots</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STUDY GUIDE -->
+    <section id="panel-guide" class="tab-panel hidden" role="tabpanel">
+      <div class="study-layout">
+        <!-- Study Sidebar -->
+        <aside class="study-sidebar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="guide-search" placeholder="Search manual topics..." onkeyup="searchGuide()">
+          </div>
+          <div class="chapter-list-wrapper">
+            <h3>Chapters</h3>
+            <ul class="chapter-list" id="chapter-list">
+              <!-- Dynamically populated chapters -->
+            </ul>
+          </div>
+        </aside>
+        
+        <!-- Study Content Panel -->
+        <article class="study-content-panel">
+          <div class="study-chapter-header">
+            <div class="chapter-meta">
+              <span class="chapter-badge" id="chapter-badge">Chapter 1</span>
+              <label class="completion-checkbox" id="chapter-progress-label">
+                <input type="checkbox" id="chapter-read-check" onchange="toggleChapterRead()">
+                <span>Mark as read</span>
+              </label>
+            </div>
+            <h2 id="chapter-title" class="chapter-display-title">Your Alabama Driver License</h2>
+          </div>
+          
+          <div class="chapter-text lora-typography" id="chapter-body-content">
+            <!-- Dynamically populated body -->
+          </div>
+          
+          <div class="chapter-navigation">
+            <button class="btn btn-secondary btn-sm" id="btn-prev-chap" onclick="navigateChapter(-1)" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Previous Chapter
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-next-chap" onclick="navigateChapter(1)">
+              Next Chapter
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROAD SIGNS LIBRARY -->
+    <section id="panel-signs" class="tab-panel hidden" role="tabpanel">
+      <div class="signs-control-bar">
+        <div class="signs-filters" id="signs-category-filters">
+          <button class="filter-chip active" onclick="filterSigns('all')">All Signs</button>
+          <button class="filter-chip" onclick="filterSigns('regulatory')">Regulatory</button>
+          <button class="filter-chip" onclick="filterSigns('warning')">Warning</button>
+          <button class="filter-chip" onclick="filterSigns('guide')">Guide & Information</button>
+        </div>
+        <div class="search-box signs-search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="signs-search" placeholder="Search signs by name..." onkeyup="searchSigns()">
+        </div>
+      </div>
+
+      <div class="signs-grid" id="signs-grid-container">
+        <!-- Dynamic Sign Cards -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROGRESS TRACKER -->
+    <section id="panel-stats" class="tab-panel hidden" role="tabpanel">
+      <div class="stats-dashboard">
+        <div class="stats-overview-grid">
+          <!-- Readiness Gauge -->
+          <div class="stats-card gauge-card">
+            <h3>Test Readiness Level</h3>
+            <div class="gauge-wrapper">
+              <svg class="gauge-ring-svg" viewBox="0 0 100 100">
+                <circle class="gauge-background" cx="50" cy="50" r="40" />
+                <circle class="gauge-fill" id="readiness-gauge-fill" cx="50" cy="50" r="40" style="stroke-dasharray: 251.2; stroke-dashoffset: 251.2;" />
+              </svg>
+              <div class="gauge-caption">
+                <span class="gauge-pct" id="readiness-pct">--%</span>
+                <span class="gauge-status" id="readiness-label">Needs Practice</span>
+              </div>
+            </div>
+            <p class="gauge-explanation">Based on your average scores from recent mock examinations (minimum 80% required to pass).</p>
+          </div>
+
+          <!-- Study Course Progress -->
+          <div class="stats-card progress-grid-card">
+            <h3>Study Guide Progress</h3>
+            <div class="progress-bar-group" id="chapter-stats-bars">
+              <!-- Dynamically populated progress bars per chapter -->
+            </div>
+            <div class="total-progress-panel">
+              <span class="progress-meta">Chapters Read: <strong id="stats-chapters-fraction">0 / 6</strong></span>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="stats-chapters-overall-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History and Metrics -->
+        <div class="stats-card history-card">
+          <div class="history-card-header">
+            <h3>Exam Performance History</h3>
+            <button class="btn btn-outline btn-danger btn-xs" onclick="clearAllData()">Clear History</button>
+          </div>
+          
+          <div class="history-chart-wrapper" id="history-chart-container">
+            <!-- Simple custom bar chart representing progress -->
+            <div class="chart-bars" id="history-chart-bars">
+              <div class="empty-chart-text">Take mock tests to populate history chart</div>
+            </div>
+            <div class="chart-x-axis" id="history-chart-labels">
+              <!-- X axis labels -->
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Test Mode</th>
+                  <th>Correct Answers</th>
+                  <th>Percentage Score</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="stats-history-tbody">
+                <tr>
+                  <td colspan="5" class="empty-table-state">No exams logged yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals and Overlay -->
+  <div id="sign-modal" class="modal-overlay hidden" onclick="closeSignModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeSignModal()">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body">
+        <div class="modal-sign-graphic" id="modal-sign-graphic"></div>
+        <div class="modal-sign-info">
+          <span class="modal-badge text-uppercase" id="modal-sign-category">Regulatory</span>
+          <h2 id="modal-sign-name">Stop Sign</h2>
+          <p id="modal-sign-desc">An octagonal red sign that requires drivers to bring their vehicle to a complete stop before the stop line, crosswalk, or intersection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
